@@ -12,6 +12,8 @@ from tracker import services as s
 
 class Command(BaseCommand):
     help='Create clearly fictional demo data, once. Never overwrites real records.'
+    def add_arguments(self,parser):
+        parser.add_argument('--credentials-file',default=None,help='Private local output file for generated demo credentials')
     @transaction.atomic
     def handle(self,*args,**options):
         if not settings.DEMO_MODE:raise CommandError('Enable DEMO_MODE explicitly to seed fictional data.')
@@ -61,6 +63,6 @@ class Command(BaseCommand):
         Revenue.objects.create(account=a,period=prior,product='Mobile B2B',amount=200,currency='UT',source='FICTIF · relevé exemple',usage=1000,usage_unit='minutes')
         Revenue.objects.create(account=a,period=current,product='Mobile B2B',amount=140,currency='UT',source='FICTIF · relevé exemple',usage=650,usage_unit='minutes');s.detect_drops({a.pk})
         Competition.objects.create(account=accounts[1],competitor='Opérateur concurrent fictif',product='Connexion entreprise',observation='FICTIF — prix évoqué en entretien, non corroboré',source='FICTIF · compte rendu de discussion',valid_until=today+timedelta(days=30))
-        path=settings.BASE_DIR/'work/local/ACCES_DEMO.txt';path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text('ACCÈS DE DÉMONSTRATION LOCAL — NE PAS PARTAGER EN PRODUCTION\n\nCentral : http://127.0.0.1:8000/\nTerrain : http://127.0.0.1:8001/\n\nIdentifiants : admin, commercial, adv, tech, qualite, analyste, responsable, support\nMot de passe commun initial : '+password+'\n\nCes comptes et données sont fictifs. Changez les mots de passe avant toute utilisation réelle.\n',encoding='utf-8')
-        self.stdout.write('Fictional demo created. Credentials: work/local/ACCES_DEMO.txt (not printed).')
+        path=Path(options['credentials_file']) if options['credentials_file'] else settings.BASE_DIR/'work/local/ACCES_DEMO.txt';path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text('ACCÈS DE DÉMONSTRATION — NE PAS PARTAGER EN PRODUCTION\n\nCentral : '+settings.CENTRAL_APP_URL+'\nTerrain : '+settings.FIELD_APP_URL+'\n\nIdentifiants : admin, commercial, adv, tech, qualite, analyste, responsable, support\nMot de passe commun initial : '+password+'\n\nCes comptes et données sont fictifs. Changez les mots de passe avant toute utilisation réelle.\n',encoding='utf-8')
+        self.stdout.write('Fictional demo created. Generated credentials saved only to the requested private local file.')

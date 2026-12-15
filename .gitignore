@@ -11,3 +11,8 @@ work/browser*/
 staticfiles/
 media/
 .coverage
+
+.vercel/
+**/.vercel/
+field_app/public/
+.~lock.*#

@@ -300,3 +300,9 @@ class Document(Stamp):
     file=models.FileField('PDF (10 Mo maximum)',upload_to=document_path,validators=[FileExtensionValidator(['pdf'])])
     digest=models.CharField(max_length=64)
     uploaded_by=models.ForeignKey(User,on_delete=models.PROTECT)
+
+class PrivateFile(models.Model):
+    """Bounded private MVP documents, durable across serverless invocations."""
+    name=models.CharField(max_length=240,unique=True)
+    content=models.BinaryField()
+    created_at=models.DateTimeField(auto_now_add=True)

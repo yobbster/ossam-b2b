@@ -18,9 +18,14 @@ class ProductForm(forms.ModelForm):
         return d
 class DocumentForm(forms.ModelForm):
     class Meta:model=Document;fields=['title','file']
+    def __init__(self,*args,**kwargs):
+        super().__init__(*args,**kwargs)
+        from django.conf import settings
+        self.fields['file'].label=f'PDF ({settings.MAX_DOCUMENT_BYTES//1024//1024} Mo maximum)'
     def clean_file(self):
         f=self.cleaned_data['file']
-        if f.size>10*1024*1024:raise ValidationError('Document limité à 10 Mo.')
+        from django.conf import settings
+        if f.size>settings.MAX_DOCUMENT_BYTES:raise ValidationError('Document trop volumineux pour cet hébergement.')
         header=f.read(5);f.seek(0)
         if header!=b'%PDF-':raise ValidationError('Un fichier PDF valide est requis.')
         return f
