@@ -2,6 +2,17 @@
 
 Django pour le backend et l’espace central, un serveur Flask séparé pour le terrain web, PostgreSQL et PostGIS. Interface française responsive ; aucune application native Android/iOS. Le nom d’interface « fieldwise » est provisoire.
 
+## Démonstrateur en ligne
+
+Déployé et vérifié le 15 décembre 2026 :
+
+- [Espace central Django](https://ossam-b2b-eight.vercel.app/).
+- [Terrain web responsive Flask](https://ossam-b2b-terrain.vercel.app/).
+- PostgreSQL/PostGIS hébergé sur une base Neon dédiée ; les données restent fictives.
+- Les accès de cette installation sont conservés uniquement sur le poste de préparation dans `work/deploy/ACCES_VERCEL.txt`, exclus du dépôt. Ils sont distincts des accès locaux et ne sont jamais publiés dans le README.
+
+49 tests locaux passent et les contrôles HTTPS ont validé connexion, carte, PDF privé et synchronisation idempotente. Voir [la configuration Vercel](docs/deploiement-vercel.md). Les documents d’architecture de novembre décrivent le premier état local ; cette note précise l’adaptation hébergée, dont la conservation des petits PDF en PostgreSQL.
+
 ## Lancer sur ce poste
 
 Sur le poste de préparation, les dépendances, la base isolée et le jeu fictif ont été installés localement. Après un clonage du dépôt, suivre d’abord la section « Installation reproductible » : ni les mots de passe, ni la base, ni l’environnement Python ne sont inclus dans Git. Depuis PowerShell :
@@ -68,4 +79,4 @@ seed_demo exige DEMO_MODE=1 et une base sans utilisateur ni compte. Il refuse to
 
 Les tests utilisent PostgreSQL/PostGIS, pas SQLite. Code : config/ pour Django ; tracker/ pour données, services transactionnels, formulaires et API ; templates/ et static/ pour l’espace central ; field_app/ pour Flask, le terrain et IndexedDB ; scripts/ pour l’exploitation locale. requirements.lock contient les versions exécutées. media/ contient les PDF privés ; work/local/ les données locales ignorées.
 
-Lire [l’architecture](outputs/Architecture_MVP.md), [la recette et les écarts](outputs/Recette_MVP.md) et [l’index documentaire](outputs/README.md). La spécification v0.2 reste la cible ; le backlog distingue réalisation et recette client. Restent ultérieurs les intégrations opérateur, facturation/provisioning complets, cycle complet de renouvellement/résiliation, remises complexes, migrations massives et couches cartographiques avancées. Le dépôt versionne le prototype et ses documents ; aucun accord client ni déploiement d’application n’est présumé.
+Lire [l’architecture](outputs/Architecture_MVP.md), [la recette et les écarts](outputs/Recette_MVP.md) et [l’index documentaire](outputs/README.md). La spécification v0.2 reste la cible ; le backlog distingue réalisation et recette client. Restent ultérieurs les intégrations opérateur, facturation/provisioning complets, cycle complet de renouvellement/résiliation, remises complexes, migrations massives et couches cartographiques avancées. Le prototype est maintenant déployé sur Vercel pour démonstration ; aucune validation client ni mise en service chez un opérateur n’est présumée.

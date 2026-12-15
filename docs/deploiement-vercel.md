@@ -1,6 +1,6 @@
 # Déploiement Vercel du prototype
 
-Préparation du 15 décembre 2026. Les deux interfaces restent des applications Python distinctes.
+Déploiement vérifié le 15 décembre 2026. Les deux interfaces restent des applications Python distinctes.
 
 ## Projets
 
@@ -34,6 +34,8 @@ Vérifier après chaque mise à jour : santé du central `/health/ready/`, conne
 
 ## Vérifications de cette préparation
 
-49 tests locaux passent sur PostgreSQL/PostGIS : parcours CUG, ajouts et débit, idempotence et confirmations concurrentes, droits, imports, synchronisation, URL PostgreSQL/TLS, persistance des PDF et limite de taille. Les URL et résultats finaux du déploiement sont ajoutés au README après vérification en ligne. Les règles et données opérateur réelles restent à valider ; aucune activation réelle n’est effectuée.
+49 tests locaux passent sur PostgreSQL/PostGIS : parcours CUG, ajouts et débit, idempotence et confirmations concurrentes, droits, imports, synchronisation, URL PostgreSQL/TLS, persistance des PDF et limite de taille.
+
+Les deux déploiements de production ont atteint READY. Les contrôles HTTPS ont vérifié : santé du central, fichiers statiques et service worker, connexion authentifiée au tableau de bord, recherche géographique à 1 000 m, dépôt/téléchargement d’un PDF privé, refus de ce PDF à un visiteur anonyme, connexion Flask/Django avec CSRF, chargement de quatre visites et répétition du même compte rendu sans doublon. Les URL stables sont indiquées dans le README. Les règles et données opérateur réelles restent à valider ; aucune activation réelle n’est effectuée.
 
 Références : [Django sur Vercel](https://vercel.com/docs/frameworks/full-stack/django), [Flask sur Vercel](https://vercel.com/docs/frameworks/backend/flask), [PostGIS sur Neon](https://neon.com/docs/extensions/postgis).
