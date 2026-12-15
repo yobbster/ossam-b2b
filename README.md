@@ -1,6 +1,6 @@
-# B2B sales force tracker - MVP Python
+# OSSAM B2B — MVP Python
 
-Django pour le backend et l’espace central, un serveur Flask séparé pour le terrain web, PostgreSQL et PostGIS. Interface française responsive ; aucune application native Android/iOS. Le nom d’interface « fieldwise » est provisoire.
+Django pour le backend et l’espace central, un serveur Flask séparé pour le terrain web, PostgreSQL et PostGIS. Interface française responsive ; aucune application native Android/iOS. Thème OSSAM bleu nuit et or, commun aux espaces central et terrain. Voir [les choix visuels](docs/theme-ossam.md).
 
 ## Démonstrateur en ligne
 

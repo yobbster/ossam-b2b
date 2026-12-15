@@ -1,1 +1,17 @@
-{"name":"fieldwise Terrain","short_name":"Terrain","start_url":"/","display":"standalone","lang":"fr","background_color":"#f6f8f3","theme_color":"#123a36"}
+{
+  "name": "OSSAM B2B · Terrain",
+  "short_name": "OSSAM",
+  "start_url": "/",
+  "display": "standalone",
+  "lang": "fr",
+  "background_color": "#141724",
+  "theme_color": "#10121e",
+  "icons": [
+    {
+      "src": "/static/ossam-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
